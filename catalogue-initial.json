@@ -1,0 +1,363 @@
+[
+  {
+    "id": "urban-shadow",
+    "name": "Urban Shadow",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-01.jpeg",
+    "colors": [
+      "Noir / Gris"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": "NOUVEAU",
+    "description": "Basket urbaine noire à semelle épaisse et détails graphiques."
+  },
+  {
+    "id": "urban-contrast",
+    "name": "Urban Contrast",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-02.jpeg",
+    "colors": [
+      "Noir / Blanc"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": "NOUVEAU",
+    "description": "Modèle contrasté noir et blanc, pensé pour un look affirmé."
+  },
+  {
+    "id": "urban-ice",
+    "name": "Urban Ice",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-03.jpeg",
+    "colors": [
+      "Blanc"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": "NOUVEAU",
+    "description": "Basket blanche monochrome avec une silhouette moderne et légère."
+  },
+  {
+    "id": "silver-tempo",
+    "name": "Silver Tempo",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-04.jpeg",
+    "colors": [
+      "Argent / Marine"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket running inspirée, avec empiècements argentés et bleu marine."
+  },
+  {
+    "id": "midnight-gloss",
+    "name": "Midnight Gloss",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-05.jpeg",
+    "colors": [
+      "Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle noir brillant à semelle sculptée pour une finition premium."
+  },
+  {
+    "id": "graphite-runner",
+    "name": "Graphite Runner",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-06.jpeg",
+    "colors": [
+      "Gris / Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket grise technique au confort quotidien."
+  },
+  {
+    "id": "terra-trail",
+    "name": "Terra Trail",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-07.jpeg",
+    "colors": [
+      "Vert / Orange"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle outdoor aux détails orange, conçu pour un style dynamique."
+  },
+  {
+    "id": "night-grid",
+    "name": "Night Grid",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-08.jpeg",
+    "colors": [
+      "Noir / Gris"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket noire texturée avec semelle renforcée."
+  },
+  {
+    "id": "bordeaux-rush",
+    "name": "Bordeaux Rush",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-09.jpeg",
+    "colors": [
+      "Bordeaux / Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle bordeaux et noir pour donner du caractère à votre tenue."
+  },
+  {
+    "id": "skyline-blue",
+    "name": "Skyline Blue",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-10.jpeg",
+    "colors": [
+      "Bleu / Argent"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket bleu ciel et argent, avec une semelle sport confortable."
+  },
+  {
+    "id": "obsidian-flex",
+    "name": "Obsidian Flex",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-11.jpeg",
+    "colors": [
+      "Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket noire souple aux lignes sportives."
+  },
+  {
+    "id": "noir-advance",
+    "name": "Noir Advance",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-12.jpeg",
+    "colors": [
+      "Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle noir respirant à semelle épaisse."
+  },
+  {
+    "id": "stone-motion",
+    "name": "Stone Motion",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-13.jpeg",
+    "colors": [
+      "Gris"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket gris clair à design structuré et semelle blanche."
+  },
+  {
+    "id": "mono-track",
+    "name": "Mono Track",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-14.jpeg",
+    "colors": [
+      "Gris / Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle gris et noir facile à associer au quotidien."
+  },
+  {
+    "id": "onyx-edge",
+    "name": "Onyx Edge",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-15.jpeg",
+    "colors": [
+      "Noir / Argent"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket noire aux détails argentés et à la ligne affirmée."
+  },
+  {
+    "id": "grey-pulse",
+    "name": "Grey Pulse",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-16.jpeg",
+    "colors": [
+      "Gris / Blanc"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket grise et blanche, confortable pour tous les jours."
+  },
+  {
+    "id": "black-pulse",
+    "name": "Black Pulse",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-17.jpeg",
+    "colors": [
+      "Noir / Gris"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket noire et grise avec une semelle souple."
+  },
+  {
+    "id": "steel-1000",
+    "name": "Steel 1000",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-18.jpeg",
+    "colors": [
+      "Gris / Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Modèle gris métallisé avec une construction robuste."
+  },
+  {
+    "id": "black-1000",
+    "name": "Black 1000",
+    "category": "Baskets",
+    "price": 8900,
+    "image": "public/basket-19.jpeg",
+    "colors": [
+      "Noir"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "badge": null,
+    "description": "Basket noire brillante avec une semelle épaisse."
+  }
+]

@@ -4,6 +4,42 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function text(value, minimum, maximum) {
+      return value is string && value.size() >= minimum && value.size() <= maximum;
+    }
+    // Une commande publique contient un seul article, au prix du catalogue et au
+    // tarif de livraison réglés dans l'administration.
+    function validOrder() {
+      let order = request.resource.data;
+      let item = order.items[0];
+      let customer = order.customer;
+      let product = get(/databases/$(database)/documents/products/$(item.id)).data;
+      let rate = get(/databases/$(database)/documents/deliveryRates/$(customer.wilaya)).data;
+      return order.keys().hasOnly(['items', 'customer', 'subtotal', 'deliveryFee', 'total', 'status', 'reference', 'createdAt'])
+        && order.status == 'Nouvelle'
+        && order.createdAt == request.time
+        && text(order.reference, 6, 6)
+        && order.items.size() == 1
+        && item.keys().hasOnly(['id', 'name', 'price', 'qty', 'color', 'size', 'category'])
+        && text(item.name, 1, 300) && text(item.color, 0, 120) && text(item.size, 0, 40) && text(item.category, 0, 60)
+        && item.qty is int && item.qty >= 1 && item.qty <= 10
+        && item.price == product.price
+        && order.subtotal == item.price * item.qty
+        && validCustomer(customer)
+        && order.deliveryFee == rate[customer.deliveryMode]
+        && (customer.deliveryMode == 'domicile' || rate.bureau > 0)
+        && order.total == order.subtotal + order.deliveryFee;
+    }
+    function validCustomer(customer) {
+      return customer.keys().hasOnly(['name', 'phone', 'wilaya', 'wilayaName', 'commune', 'deliveryMode', 'address', 'note'])
+        && text(customer.name, 3, 80)
+        && customer.phone.matches('^0[567][0-9]{8}$')
+        && text(customer.wilayaName, 1, 60)
+        && text(customer.commune, 2, 80)
+        && customer.deliveryMode in ['domicile', 'bureau']
+        && text(customer.address, customer.deliveryMode == 'domicile' ? 4 : 0, 200)
+        && text(customer.note, 0, 300);
+    }
     match /products/{productId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
@@ -17,7 +53,7 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
     match /orders/{orderId} {
-      allow create: if true;
+      allow create: if validOrder();
       allow read, update, delete: if isAdmin();
     }
     match /admins/{userId} {
