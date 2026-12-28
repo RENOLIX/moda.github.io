@@ -4,6 +4,7 @@ import { collection, doc, getDoc, getDocs, onSnapshot, orderBy, query, serverTim
 
 const root = document.querySelector('#admin-app');
 const money = n => `${new Intl.NumberFormat('fr-DZ').format(Number(n || 0))} DA`;
+const { common: commonColors, plain, split: splitColors, swatch } = window.ModaColors;
 const shoeSizes = ['35','36','37','38','39','40','41','42','43','44','45','46'];
 const clothingSizes = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
 let products = [], orders = [], rates = [], editingId = null, creatingProduct = false, selectedOrderId = null, subscriptions = [];
@@ -19,11 +20,23 @@ function renderAll(){if(!document.querySelector('.dashboard'))return;renderOverv
 function renderOverview(){const pending=orders.filter(o=>o.status==='Nouvelle').length;document.querySelector('#overview').innerHTML=`<div class="stats"><div class="stat"><span>Produits en ligne</span><strong>${products.length}</strong></div><div class="stat"><span>Nouvelles commandes</span><strong>${pending}</strong></div><div class="stat"><span>Wilayas configurées</span><strong>${rates.length}/58</strong></div></div><div class="panel"><div class="panel-head"><h2>Dernières commandes</h2><button class="small-btn" onclick="document.querySelector('[data-view=orders]').click()">Voir tout</button></div>${orders.length?orders.slice(0,5).map(orderMini).join(''):'<div class="empty-admin">Aucune commande reçue pour l’instant.</div>'}</div>`;bindOrderRows(document.querySelector('#overview'));}
 function sizeInputs(category,selected=[]){const sizes=category==='Vêtements'?clothingSizes:shoeSizes;const defaults=category==='Vêtements'?['S','M','L','XL']:['39','40','41','42','43'];const active=selected.length?selected:defaults;return sizes.map(size=>`<label class="size-check"><input type="checkbox" name="sizes" value="${size}" ${active.includes(size)?'checked':''}>${size}</label>`).join('')}
 function updateSizeInputs(category){const previous=[...document.querySelectorAll('[name=sizes]:checked')].map(input=>input.value);const allowed=category==='Vêtements'?clothingSizes:shoeSizes;document.querySelector('#size-options').innerHTML=sizeInputs(category,previous.filter(size=>allowed.includes(size)))}
+function colorCheck(name,checked){const tone=swatch(name);return `<label class="size-check color-check"><input type="checkbox" name="colors" value="${escapeHtml(name)}" ${checked?'checked':''}>${tone?`<i style="background:${tone}"></i>`:''}<span dir="auto">${escapeHtml(name)}</span></label>`}
+function colorInputs(saved){const chosen=splitColors(saved||[]),taken=new Set(chosen.map(plain));return chosen.map(name=>colorCheck(name,true)).join('')+commonColors.filter(name=>!taken.has(plain(name))).map(name=>colorCheck(name,false)).join('')}
+function addTypedColors(){
+  const input=document.querySelector('#new-color'),options=document.querySelector('#color-options');
+  splitColors(input.value).forEach(name=>{const known=[...options.querySelectorAll('input')].find(box=>plain(box.value)===plain(name));if(known)known.checked=true;else options.insertAdjacentHTML('beforeend',colorCheck(name,true))});
+  input.value='';renderColorPreview();
+}
+function renderColorPreview(){
+  const preview=document.querySelector('#color-preview');if(!preview)return;
+  const names=[...document.querySelectorAll('[name=colors]:checked')].map(box=>box.value);
+  preview.textContent=names.length>1?`Le client choisira entre ${names.length} couleurs : ${names.join(', ')}.`:names.length?`Une seule couleur : ${names[0]}. Elle sera déjà sélectionnée pour le client.`:'Aucune couleur cochée : la page du produit n’affichera pas de choix de couleur.';
+}
 function productForm(){
   if(!editingId&&!creatingProduct)return '';
   const editing=editingId&&products.find(p=>p.id===editingId);
   const category=editing?.category||'Baskets';
-  return `<div class="panel"><div class="panel-head"><h2>${editing?'Modifier le produit':'Nouveau produit'}</h2><button type="button" class="small-btn" id="cancel-edit">Annuler</button></div><form id="product-form" class="product-form"><div class="field"><label>Nom du produit</label><input name="name" required value="${editing?escapeHtml(editing.name):''}"></div><div class="field"><label>Prix (DA)</label><input name="price" type="number" min="0" required value="${editing?.price||''}"></div><div class="field"><label>Catégorie</label><select name="category"><option ${category==='Baskets'?'selected':''}>Baskets</option><option ${category==='Vêtements'?'selected':''}>Vêtements</option></select></div><div class="field"><label>Couleurs au choix, séparées par une virgule (laissez vide s’il n’y a pas de choix)</label><input name="colors" placeholder="Noir, Gris" value="${editing?escapeHtml((editing.colors||[]).join(', ')):''}"></div><div class="field wide"><label>Description</label><textarea name="description" placeholder="Décrivez le produit…">${editing?escapeHtml(editing.description||''):''}</textarea></div><div class="field wide"><label for="product-photo-input">Photos du produit</label><input id="product-photo-input" name="images" type="file" accept="image/*" multiple><p class="upload-note">Sélectionnez plusieurs photos depuis votre PC ou téléphone (jusqu’à ${maxProductPhotos}). La première est la photo principale.</p><p id="photo-status" class="upload-note" role="status" aria-live="polite"></p><div id="product-photos" class="product-photos"></div></div><div class="field wide"><label>Tailles disponibles</label><div class="sizes" id="size-options">${sizeInputs(category,editing?.sizes||[])}</div></div><div class="form-actions wide"><button class="btn-admin" type="submit">${editing?'Enregistrer les modifications':'Ajouter le produit'}</button></div></form></div>`;
+  return `<div class="panel"><div class="panel-head"><h2>${editing?'Modifier le produit':'Nouveau produit'}</h2><button type="button" class="small-btn" id="cancel-edit">Annuler</button></div><form id="product-form" class="product-form"><div class="field"><label>Nom du produit</label><input name="name" required value="${editing?escapeHtml(editing.name):''}"></div><div class="field"><label>Prix (DA)</label><input name="price" type="number" min="0" required value="${editing?.price||''}"></div><div class="field"><label>Catégorie</label><select name="category"><option ${category==='Baskets'?'selected':''}>Baskets</option><option ${category==='Vêtements'?'selected':''}>Vêtements</option></select></div><div class="field wide" role="group" aria-labelledby="colors-title"><span class="field-title" id="colors-title">Couleurs au choix du client</span><div class="sizes" id="color-options">${colorInputs(editing?.colors)}</div><div class="color-add"><input id="new-color" type="text" maxlength="100" enterkeyhint="done" autocomplete="off" aria-label="Ajouter une autre couleur" placeholder="Autre couleur, ex. Bleu nuit"><button type="button" class="small-btn" id="add-color">Ajouter</button></div><p class="upload-note">Pour un modèle bicolore, écrivez « Noir / Gris ».</p><p class="color-preview" id="color-preview" role="status" aria-live="polite"></p></div><div class="field wide"><label>Description</label><textarea name="description" placeholder="Décrivez le produit…">${editing?escapeHtml(editing.description||''):''}</textarea></div><div class="field wide"><label for="product-photo-input">Photos du produit</label><input id="product-photo-input" name="images" type="file" accept="image/*" multiple><p class="upload-note">Sélectionnez plusieurs photos depuis votre PC ou téléphone (jusqu’à ${maxProductPhotos}). La première est la photo principale.</p><p id="photo-status" class="upload-note" role="status" aria-live="polite"></p><div id="product-photos" class="product-photos"></div></div><div class="field wide"><label>Tailles disponibles</label><div class="sizes" id="size-options">${sizeInputs(category,editing?.sizes||[])}</div></div><div class="form-actions wide"><button class="btn-admin" type="submit">${editing?'Enregistrer les modifications':'Ajouter le produit'}</button></div></form></div>`;
 }
 function renderProducts(force=false){
   const panel=document.querySelector('#products');
@@ -33,6 +46,10 @@ function renderProducts(force=false){
   panel.querySelector('#product-form')?.addEventListener('submit',saveProduct);
   panel.querySelector('#product-photo-input')?.addEventListener('change',addProductPhotos);
   panel.querySelector('[name=category]')?.addEventListener('change',event=>updateSizeInputs(event.target.value));
+  panel.querySelector('#color-options')?.addEventListener('change',renderColorPreview);
+  panel.querySelector('#add-color')?.addEventListener('click',()=>{addTypedColors();panel.querySelector('#new-color').focus()});
+  panel.querySelector('#new-color')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addTypedColors()}});
+  renderColorPreview();
   panel.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openProductForm(products.find(p=>p.id===b.dataset.edit)));
   panel.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removeProduct(b.dataset.delete));
   panel.querySelector('#cancel-edit')?.addEventListener('click',()=>{if(productSaving)return;photoSession++;editingId=null;creatingProduct=false;photoDraft=[];renderProducts(true)});
@@ -89,6 +106,7 @@ async function compressImage(file){const image=await new Promise((resolve,reject
 function productError(error){if(error?.code==='permission-denied')return 'Accès refusé par Firebase. Reconnectez-vous à l’administration.';if(error?.code==='resource-exhausted')return 'Produit trop volumineux. Utilisez une image plus légère.';return error?.message||'Impossible d’enregistrer le produit.'}
 async function saveProduct(event){
   event.preventDefault();if(photoBusy||photoLoadError||productSaving)return;
+  addTypedColors();
   const formElement=event.currentTarget,form=new FormData(formElement);
   const existing=editingId?products.find(p=>p.id===editingId):null;
   const name=String(form.get('name')).trim(),photos=[...photoDraft];
@@ -99,8 +117,7 @@ async function saveProduct(event){
   try{
     const id=editingId||`${slugify(name)||'produit'}-${crypto.randomUUID().slice(0,8)}`;
     const batch=writeBatch(db);
-    const colors=String(form.get('colors')).split(/[,،;]/).map(v=>v.trim()).filter(Boolean);
-    batch.set(doc(db,'products',id),{name,price:Number(form.get('price')),category:form.get('category'),colors,description:String(form.get('description')).trim(),sizes:form.getAll('sizes'),image:photos[0].image,photoIds:photos.map(photo=>photo.id),badge:existing?.badge||null,updatedAt:serverTimestamp()},{merge:true});
+    batch.set(doc(db,'products',id),{name,price:Number(form.get('price')),category:form.get('category'),colors:form.getAll('colors'),description:String(form.get('description')).trim(),sizes:form.getAll('sizes'),image:photos[0].image,photoIds:photos.map(photo=>photo.id),badge:existing?.badge||null,updatedAt:serverTimestamp()},{merge:true});
     photos.filter(photo=>!photo.persisted).forEach(photo=>batch.set(doc(db,'products',id,'photos',photo.id),{image:photo.image}));
     originalPhotoIds.filter(id=>!photos.some(photo=>photo.id===id)).forEach(photoId=>batch.delete(doc(db,'products',id,'photos',photoId)));
     await batch.commit();

@@ -4,6 +4,7 @@ Boutique en ligne statique de baskets et vêtements homme : catalogue, fiches pr
 
 - `app.js` : pages de la boutique et formulaire de commande.
 - `firebase-storefront.js` : lecture du catalogue et envoi des commandes vers Firestore (API REST).
+- `couleurs.js` : lecture des couleurs d'un produit, commune à la boutique et à l'administration.
 - `admin.html`, `admin.js` : gestion des produits, des commandes et des tarifs de livraison.
 - `firestore.rules` : droits d'accès. Déploiement : `firebase deploy --only firestore:rules --project moda-df2da`.
 

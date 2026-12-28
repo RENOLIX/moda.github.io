@@ -297,7 +297,7 @@ const store = () => window.ModaStore;
 
 const money = value => `${new Intl.NumberFormat('fr-DZ').format(value)} DA`;
 const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
-const plain = (value = '') => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const { plain, split: splitColors, swatch } = window.ModaColors;
 const productUrl = product => `produit.html?id=${encodeURIComponent(product.id)}`;
 const categoryUrl = category => category === 'Vêtements' ? 'vetements.html' : 'baskets.html';
 
@@ -309,30 +309,6 @@ const icons = {
   swap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"></path></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>'
 };
-
-/* ---------- Couleurs du catalogue ---------- */
-
-const colorHex = { noir:'#171717', blanc:'#f6f4ef', gris:'#8b9097', argent:'#c3c8ce', graphite:'#50545b', beige:'#d8c6a5', creme:'#efe6d2', marron:'#6b4a33', bleu:'#2f5f9e', marine:'#16294b', vert:'#4c6444', kaki:'#6f7053', rouge:'#b3262b', bordeaux:'#6a1f2e', orange:'#e0762f', jaune:'#e6c04a', rose:'#dc9fb0', violet:'#6d4f8f', ciel:'#8fbcdc' };
-const colorSpelling = { baige:'beige', baije:'beige', beije:'beige', rouje:'rouge', blanche:'blanc', noire:'noir', grise:'gris', verte:'vert', bleue:'bleu', maron:'marron' };
-const colorShade = new Set(['marine', 'ciel']);
-const colorWord = word => { const key = plain(word); return colorSpelling[key] || key; };
-
-// « Noir gris vert baige » saisi sans virgule désigne quatre couleurs au choix ;
-// « Noir / Gris » et « Bleu marine » restent une seule couleur.
-function splitColors(values) {
-  const colors = (Array.isArray(values) ? values : []).flatMap(value => {
-    const words = String(value).split(/[\s,،;.’'+&-]+/).filter(word => word && plain(word) !== 'et').map(colorWord);
-    const isList = !String(value).includes('/') && words.length > 1 && words.every(word => colorHex[word] && !colorShade.has(word));
-    return isList ? words.map(word => word[0].toUpperCase() + word.slice(1)) : [String(value).trim()];
-  });
-  return [...new Set(colors.filter(Boolean))];
-}
-function swatch(name) {
-  const found = String(name).split(/[\s/]+/).map(colorWord).filter(word => colorHex[word]);
-  const tones = (/marine|ciel/.test(plain(name)) && !name.includes('/') ? found.filter(word => colorShade.has(word)) : found).map(word => colorHex[word]);
-  if (!tones.length) return '';
-  return tones.length === 1 ? tones[0] : `linear-gradient(135deg, ${tones[0]} 50%, ${tones[1]} 50%)`;
-}
 
 const normalizeProduct = product => ({
   ...product,

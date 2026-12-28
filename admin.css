@@ -10,3 +10,6 @@
 
 /* L'administration reste dans la largeur du téléphone. */
 .main-panel{min-width:0}.panel-head{flex-wrap:wrap}.form-actions{flex-wrap:wrap}@media(max-width:800px){.dashboard{grid-template-columns:minmax(0,1fr);align-content:start}.field input,.field select,.field textarea,.rates input,.order-status{font-size:16px}}
+
+/* Choix des couleurs d'un produit. */
+.field-title{font-weight:700;font-size:.78rem}.color-check{min-height:44px;padding:8px 12px;gap:8px;cursor:pointer}.color-check input{width:auto;margin:0;padding:0;accent-color:var(--ink)}.color-check i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(16,24,32,.22)}.color-check span{overflow-wrap:anywhere}.color-check:has(input:checked){border-color:var(--ink)}.color-check:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.color-add{display:flex;gap:8px;max-width:460px}.color-add input{flex:1;min-width:0}.color-add .small-btn{padding-inline:16px;font-size:.78rem}.color-preview{margin:2px 0 0;font-size:.82rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}

@@ -138,6 +138,63 @@ const checks = {
     assert.equal(await page.locator('#category-grid .product-card').count(), 41);
   },
 
+  async 'couleurs, de l’administration à la commande'({ page, store, base }){
+    // Saisie réelle depuis un téléphone : deux espaces de suite y deviennent un point.
+    const basket = { ...sweat, name:'Air test', category:'Baskets', sizes:['42'], colors:['gris.  bleu nuit.  Noir cuir.  Noir gris'] };
+    const choices = () => page.locator('[name=color]').evaluateAll(all => all.map(input => input.value));
+    store.data['products/air'] = basket;
+    await page.goto(`${base}/produit.html?id=air`);
+    await page.locator('[name=color]').first().waitFor({ state:'attached' });
+    assert.deepEqual(await choices(), ['Gris', 'Bleu nuit', 'Noir cuir', 'Noir / Gris']);
+    assert.equal(await page.locator('[name=color]:checked').count(), 0);
+
+    await page.addInitScript(seed => { window.__photoSeed = seed; }, [['products/air', basket]]);
+    await mockAdmin(page, base, adminFirebaseMock(null));
+    await page.goto(`${base}/admin.html`);
+    const edit = async () => { await page.getByRole('button', { name:'Produits', exact:true }).click(); await page.locator('[data-edit=air]').click(); };
+    const ticked = () => page.locator('[name=colors]:checked').evaluateAll(all => all.map(input => input.value));
+    const save = async () => { await page.getByRole('button', { name:'Enregistrer les modifications' }).click(); await page.locator('#product-form').waitFor({ state:'detached' }); return page.evaluate(() => window.__photosTest.data.get('products/air').colors); };
+    await edit();
+    assert.deepEqual(await ticked(), ['Gris', 'Bleu nuit', 'Noir cuir', 'Noir / Gris']);
+    await page.getByRole('checkbox', { name:'Gris', exact:true }).uncheck();
+    await page.getByRole('checkbox', { name:'Blanc', exact:true }).check();
+    const other = page.getByLabel('Ajouter une autre couleur');
+    // Entrée ajoute la couleur sans enregistrer le produit ; « vert » coche la case existante.
+    await other.fill('vert. Camel');
+    await other.press('Enter');
+    assert.equal(await page.locator('#product-form').count(), 1);
+    assert.equal(await page.locator('[name=colors][value=Vert]').count(), 1);
+    assert.match(await page.locator('#color-preview').textContent(), /6 couleurs/);
+    // Une couleur écrite sans toucher « Ajouter » n'est pas perdue.
+    await other.fill('rouge foncé');
+    const saved = await save();
+    assert.deepEqual(saved, ['Bleu nuit', 'Noir cuir', 'Noir / Gris', 'Blanc', 'Vert', 'Camel', 'Rouge foncé']);
+
+    store.data['products/air'].colors = saved;
+    await page.goto(`${base}/produit.html?id=air`);
+    await page.locator('[name=color]').first().waitFor({ state:'attached' });
+    assert.deepEqual(await choices(), saved);
+    await page.getByRole('radio', { name:'Noir / Gris', exact:true }).check();
+    await page.getByLabel('Nom et prénom').fill('Amine Test');
+    await page.getByLabel('Téléphone').fill('0555123456');
+    await page.getByLabel('Wilaya', { exact:true }).selectOption('16');
+    await page.getByLabel('Commune', { exact:true }).fill('Kouba');
+    await page.getByLabel('Adresse de livraison').fill('Cité 200 logements');
+    await page.getByRole('button', { name:'Confirmer la commande' }).click();
+    await page.getByRole('heading', { name:'Commande enregistrée' }).waitFor();
+    assert.equal(store.orders[0].items[0].color, 'Noir / Gris');
+
+    // Toutes les couleurs décochées : plus de choix à faire pour le client.
+    await page.goto(`${base}/admin.html`);
+    await edit();
+    for(const box of await page.locator('[name=colors]:checked').all().then(all => all.reverse())) await box.uncheck();
+    assert.deepEqual(await save(), []);
+    store.data['products/air'].colors = [];
+    await page.goto(`${base}/produit.html?id=air`);
+    await page.locator('[name=size]').first().waitFor({ state:'attached' });
+    assert.equal(await page.locator('#field-color').count(), 0);
+  },
+
   async 'commandes et tarifs dans l’administration'({ page, base }){
     const pirate = '"><img src=x onerror="window.__pirate=1">';
     const order = { items:[{ id:'supprime', name:'Sweat test', price:3200, qty:pirate, color:'Beige', size:'L', image:pirate }], customer:{ name:'Amine Test', phone:'0555123456', wilaya:'16', wilayaName:'Alger', commune:'Kouba', deliveryMode:'domicile', address:'Cité 200 logements', note:'Appeler après 17h' }, subtotal:6400, deliveryFee:500, total:6900, reference:'ABC234', status:'Nouvelle' };
