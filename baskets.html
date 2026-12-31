@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="La boutique en ligne Moda Afair est fermée pour le moment." />
+  <meta name="description" content="La boutique en ligne Moda Afair est fermée. Pour connaître la procédure de réactivation, contactez SITEMAGIQUE." />
   <title>Boutique fermée — Moda Afair</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,19 +16,27 @@
     img { display:block; width:112px; height:112px; margin:0 auto 28px; }
     h1 { margin:0 0 12px; font:500 clamp(2.4rem,9vw,3.2rem)/1.1 "Cormorant Garamond",Georgia,serif; text-wrap:balance; }
     p { margin:0; color:#4d596a; text-wrap:pretty; }
-    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:32px; }
-    a { min-height:48px; display:flex; align-items:center; padding:0 22px; border:1px solid #98a3b3; border-radius:12px; color:inherit; font-weight:700; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-    a:active { background:#eaf2ff; }
-    a:focus-visible { outline:2px solid #176bff; outline-offset:3px; }
-    @media (hover:hover) and (pointer:fine) { a:hover { border-color:#07111f; } }
+    section { margin-top:28px; padding-top:28px; border-top:1px solid #dbe1e8; }
+    a { color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+    a:focus-visible { outline:2px solid #176bff; outline-offset:3px; border-radius:4px; }
+    .contact { display:flex; align-items:center; justify-content:center; min-height:54px; margin-top:16px; padding:12px 20px; border-radius:12px; background:#07111f; color:#fff; font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+    .contact:active { background:#0b1d36; }
+    .contact:focus-visible { border-radius:12px; }
+    .social { margin-top:28px; font-size:.9rem; }
+    .social a { padding:8px 0; font-weight:700; text-underline-offset:3px; }
+    @media (hover:hover) and (pointer:fine) { .contact:hover { background:#0b1d36; } }
   </style>
 </head>
 <body>
   <main>
     <img src="public/logo-moda-afair.png" alt="Moda Afair" width="112" height="112">
     <h1>Boutique fermée</h1>
-    <p>La boutique en ligne est fermée pour le moment. Il n’est pas possible de passer commande.</p>
-    <nav aria-label="Nous suivre"><a href="https://www.instagram.com/modaaffaire_dz" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@modaaffaire" target="_blank" rel="noopener noreferrer">TikTok</a></nav>
+    <p>Ce site est suspendu. Il n’est plus possible de passer commande.</p>
+    <section>
+      <p>Pour connaître la procédure de réactivation, contactez SITEMAGIQUE :</p>
+      <a class="contact" href="mailto:contact@sitemagique.com?subject=R%C3%A9activation%20de%20moda-afair.store">contact@sitemagique.com</a>
+    </section>
+    <p class="social">Client de la boutique, pour une commande déjà passée ? Écrivez à Moda Afair sur <a href="https://www.instagram.com/modaaffaire_dz" target="_blank" rel="noopener noreferrer">Instagram</a> ou <a href="https://www.tiktok.com/@modaaffaire" target="_blank" rel="noopener noreferrer">TikTok</a>.</p>
   </main>
 </body>
 </html>
